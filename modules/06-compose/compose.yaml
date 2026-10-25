@@ -1,0 +1,35 @@
+# Two services, one network, one volume, and a start-up order based on health, not just on start.
+#   docker compose up -d --build --wait
+#   curl localhost:18006/count
+services:
+  web:
+    build: ./app
+    ports:
+      - "127.0.0.1:18006:8000"
+    environment:
+      REDIS_HOST: redis
+    depends_on:
+      redis:
+        condition: service_healthy # wait until Redis answers, not merely until it has started
+    networks: [backend]
+    read_only: true
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"] # write every change to disk, in the volume
+    volumes:
+      - redis-data:/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+    restart: unless-stopped
+
+networks:
+  backend: {}
+
+volumes:
+  redis-data: {}
