@@ -83,10 +83,14 @@ child=$(printf 'FROM %s\n' "$IMAGE" | docker build -t "$RUN_ID-child" --progress
 assert_contains "$child" "an image was built FROM the with-note stage" "ONBUILD ran in a child image's build"
 
 step "Shell form runs through /bin/sh; exec form does not"
-printf 'FROM alpine:3.20\nCMD echo "home is $HOME"\n' | docker build -q -t "$RUN_ID-shell" - >/dev/null 2>&1
-printf 'FROM alpine:3.20\nCMD ["echo", "home is $HOME"]\n' | docker build -q -t "$RUN_ID-exec" - >/dev/null
-assert_eq "$(docker run --rm "$RUN_ID-shell")" "home is /root" "shell form: the shell expanded \$HOME"
-assert_eq "$(docker run --rm "$RUN_ID-exec")" 'home is $HOME' "exec form: no shell, so \$HOME stays literal"
+# The single quotes are deliberate: $HOME must reach the Dockerfile unexpanded.
+# shellcheck disable=SC2016
+{
+  printf 'FROM alpine:3.20\nCMD echo "home is $HOME"\n' | docker build -q -t "$RUN_ID-shell" - >/dev/null 2>&1
+  printf 'FROM alpine:3.20\nCMD ["echo", "home is $HOME"]\n' | docker build -q -t "$RUN_ID-exec" - >/dev/null
+  assert_eq "$(docker run --rm "$RUN_ID-shell")" "home is /root" "shell form: the shell expanded \$HOME"
+  assert_eq "$(docker run --rm "$RUN_ID-exec")" 'home is $HOME' "exec form: no shell, so \$HOME stays literal"
+}
 
 step "docker build --check reports Dockerfile mistakes without building"
 report=$(docker build --check -f "$context/Dockerfile.lint-me" "$context" 2>&1 || true)
