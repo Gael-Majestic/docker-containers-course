@@ -1,9 +1,9 @@
-# 04 · Networking
+# 05 · Networking
 
 **Goal:** connect containers to each other by name, keep the ones that should not talk apart, and
 expose only what must be reachable from outside.
 
-Run the checks: `bash modules/04-networking/check.sh`
+Run the checks: `bash modules/05-networking/check.sh`
 
 ## Each container has its own network stack
 

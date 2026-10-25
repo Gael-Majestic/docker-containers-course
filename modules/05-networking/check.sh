@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module 04: user-defined networks give containers DNS by name and isolate them from each other.
+# Module 05: user-defined networks give containers DNS by name and isolate them from each other.
 # shellcheck source=lib/assert.sh
 source "$(dirname "$0")/../../lib/assert.sh"
 
@@ -44,4 +44,4 @@ for _ in $(seq 1 20); do curl -fsS localhost:18004 >/dev/null 2>&1 && break; sle
 assert_contains "$(curl -fsS localhost:18004)" "Welcome to nginx" "-p 127.0.0.1:18004:80 publishes it on the host's loopback only"
 assert_contains "$(docker port "$RUN_ID-published")" "127.0.0.1:18004" "docker port shows the mapping"
 
-printf '\nmodule 04: all checks passed\n'
+printf '\nmodule 05: all checks passed\n'

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module 08: one image name, several platforms; registries store a manifest list per tag.
+# Module 09: one image name, several platforms; registries store a manifest list per tag.
 # shellcheck source=lib/assert.sh
 source "$(dirname "$0")/../../lib/assert.sh"
 here=$(cd "$(dirname "$0")" && pwd)
@@ -43,4 +43,4 @@ echo "   image size: $((size / 1024)) KiB"
 assert_true "under 5 MB: no shell, no package manager, no OS files" test "$size" -lt 5000000
 assert_fails "there is no shell to exec into" docker run --rm --entrypoint sh "$IMAGE" -c true
 
-printf '\nmodule 08: all checks passed\n'
+printf '\nmodule 09: all checks passed\n'

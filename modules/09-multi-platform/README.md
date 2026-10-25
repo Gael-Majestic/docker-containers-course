@@ -1,9 +1,9 @@
-# 08 · Multi-platform images and registries
+# 09 · Multi-platform images and registries
 
 **Goal:** publish one image name that runs natively on Intel/AMD servers and on ARM (AWS Graviton,
 Apple silicon, Raspberry Pi), and see how a registry stores it.
 
-Run the checks: `bash modules/08-multi-platform/check.sh`
+Run the checks: `bash modules/09-multi-platform/check.sh`
 
 ## One tag, several images
 
@@ -23,7 +23,7 @@ The [`Dockerfile`](Dockerfile) avoids it with **cross-compilation**:
 
 The final stage is `FROM scratch`, an empty image: a static binary needs no operating system. The
 result is a few megabytes, has no shell and no package manager, and therefore gives an attacker almost
-nothing to work with (module 03).
+nothing to work with (module 04).
 
 ## Registries
 

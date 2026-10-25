@@ -1,9 +1,9 @@
-# 07 · Signals, health checks and graceful shutdown
+# 08 · Signals, health checks and graceful shutdown
 
 **Goal:** make containers stop cleanly and report their health, two things orchestrators rely on for
 every deployment.
 
-Run the checks: `bash modules/07-signals-and-shutdown/check.sh`
+Run the checks: `bash modules/08-signals-and-shutdown/check.sh`
 
 ## How a container is stopped
 
@@ -39,7 +39,7 @@ Related rules:
 
 `HEALTHCHECK` tells Docker how to test the application from inside the container. Docker runs it
 periodically and reports `starting`, `healthy` or `unhealthy`; Compose uses it for start-up order
-(module 06). Probe something meaningful (an HTTP endpoint), not merely that the process exists.
+(module 07). Probe something meaningful (an HTTP endpoint), not merely that the process exists.
 
 ## Try it yourself
 

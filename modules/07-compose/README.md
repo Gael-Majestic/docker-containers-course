@@ -1,9 +1,9 @@
-# 06 · Docker Compose
+# 07 · Docker Compose
 
 **Goal:** describe an application of several containers (services, network, volume, start-up order)
 in one file you can version, review and run with one command.
 
-Run the checks: `bash modules/06-compose/check.sh`
+Run the checks: `bash modules/07-compose/check.sh`
 
 ## The application
 
@@ -13,8 +13,8 @@ Run the checks: `bash modules/06-compose/check.sh`
   It speaks Redis's wire protocol (RESP) over a plain socket, which shows how simple the protocol is;
 - `redis`: the official Redis image with append-only persistence on a named volume.
 
-Everything from the earlier modules appears in the file: a user-defined network (04), a named volume
-(05), a read-only web container (03), and an image built from a Dockerfile (02).
+Everything from the earlier modules appears in the file: a user-defined network (05), a named volume
+(06), a read-only web container (04), and an image built from a Dockerfile (03).
 
 ## What Compose adds
 

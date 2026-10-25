@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module 02: images are stacks of cached layers; their order decides what gets rebuilt.
+# Module 03: images are stacks of cached layers; their order decides what gets rebuilt.
 # shellcheck source=lib/assert.sh
 source "$(dirname "$0")/../../lib/assert.sh"
 here=$(cd "$(dirname "$0")" && pwd)
@@ -45,4 +45,4 @@ assert_contains "$(grep -A1 "RUN /venv/bin/pip install" <<<"$good_log")" "CACHED
 assert_not_contains "$(grep -A1 "RUN pip install" <<<"$naive_log")" "CACHED" \
   "Dockerfile.naive: pip install ran again because the code was copied first"
 
-printf '\nmodule 02: all checks passed\n'
+printf '\nmodule 03: all checks passed\n'

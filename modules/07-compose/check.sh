@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module 06: Compose describes a multi-container application as one versioned file.
+# Module 07: Compose describes a multi-container application as one versioned file.
 # shellcheck source=lib/assert.sh
 source "$(dirname "$0")/../../lib/assert.sh"
 here=$(cd "$(dirname "$0")" && pwd)
@@ -34,4 +34,4 @@ step "down -v removes containers, network and volume"
 compose down -v >/dev/null 2>&1
 assert_eq "$(docker volume ls -q --filter "name=${RUN_ID}_redis-data")" "" "the volume is gone"
 
-printf '\nmodule 06: all checks passed\n'
+printf '\nmodule 07: all checks passed\n'

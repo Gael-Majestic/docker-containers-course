@@ -1,9 +1,9 @@
-# 02 · Images and layers
+# 03 · Images and layers
 
 **Goal:** understand what an image is, why the order of Dockerfile instructions decides how fast
 builds are, and how a multi-stage build makes images smaller.
 
-Run the checks: `bash modules/02-images-and-layers/check.sh`
+Run the checks: `bash modules/03-images-and-layers/check.sh`
 
 ## An image is a stack of layers
 
@@ -34,7 +34,7 @@ copies in only what the application needs (`COPY --from=build /venv /venv`). Tog
 the full `python:3.12` image, which ships compilers and documentation.
 
 Smaller images download faster, start faster, and contain fewer packages that could have
-vulnerabilities (module 03).
+vulnerabilities (module 04).
 
 ## Try it yourself
 

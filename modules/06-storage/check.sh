@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module 05: the container's writable layer is temporary; volumes, bind mounts and tmpfs are not alike.
+# Module 06: the container's writable layer is temporary; volumes, bind mounts and tmpfs are not alike.
 # shellcheck source=lib/assert.sh
 source "$(dirname "$0")/../../lib/assert.sh"
 
@@ -40,4 +40,4 @@ step "A tmpfs mount lives in memory and is never written to disk"
 assert_contains "$(docker run --rm --tmpfs /scratch:size=16m alpine:3.20 df -h /scratch)" "tmpfs" \
   "/scratch is a tmpfs, limited to 16 MiB"
 
-printf '\nmodule 05: all checks passed\n'
+printf '\nmodule 06: all checks passed\n'

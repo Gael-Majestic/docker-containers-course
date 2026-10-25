@@ -1,8 +1,8 @@
-# 03 · Container security
+# 04 · Container security
 
 **Goal:** apply least privilege to containers, and keep secrets out of images.
 
-Run the checks: `bash modules/03-container-security/check.sh`
+Run the checks: `bash modules/04-container-security/check.sh`
 
 ## Containers run as root by default
 
@@ -40,7 +40,7 @@ At run time, pass secrets through the orchestrator's secret mechanism, not the i
 
 ## Try it yourself
 
-1. Scan the images from module 02 for known vulnerabilities, for example with
+1. Scan the images from module 03 for known vulnerabilities, for example with
    `docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy image python:3.12`,
    and compare the full and slim bases.
 2. Run Docker in rootless mode and check which user the container processes run as on the host.

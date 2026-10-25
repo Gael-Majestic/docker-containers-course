@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Module 03: least privilege for containers, and keeping secrets out of images.
+# Module 04: least privilege for containers, and keeping secrets out of images.
 # shellcheck source=lib/assert.sh
 source "$(dirname "$0")/../../lib/assert.sh"
 here=$(cd "$(dirname "$0")" && pwd)
@@ -40,4 +40,4 @@ safe_history=$(docker history --no-trunc "$RUN_ID-safe")
 assert_not_contains "$safe_history" "$token" "the secret mount leaves no trace in the history"
 assert_fails "the secret is not in the image filesystem" docker run --rm "$RUN_ID-safe" cat /run/secrets/api_token
 
-printf '\nmodule 03: all checks passed\n'
+printf '\nmodule 04: all checks passed\n'

@@ -16,7 +16,7 @@ When Docker starts a container, the kernel gives the new process its own set of 
 | PID | process IDs | the container's first process is PID 1, and host processes are invisible |
 | UTS | hostname | `--hostname lesson-01` changes the hostname only inside |
 | mount | filesystem tree | the container sees the image's files, not the host's |
-| network | interfaces, routes, ports | each container has its own `eth0` and `localhost` (module 04) |
+| network | interfaces, routes, ports | each container has its own `eth0` and `localhost` (module 05) |
 | IPC, user, cgroup | shared memory, user IDs, cgroup view | |
 
 Nothing is emulated. `docker inspect -f '{{.State.Pid}}'` gives the process's ID **on the host**,

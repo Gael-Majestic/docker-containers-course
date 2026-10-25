@@ -1,0 +1,6 @@
+# This Dockerfile works, but it breaks several rules on purpose. "docker build --check" lists them
+# without building anything. Compare each warning with the correct form in Dockerfile.
+FROM alpine:3.20 as build
+ENV GREETING hello
+WORKDIR app
+CMD echo "$GREETING"

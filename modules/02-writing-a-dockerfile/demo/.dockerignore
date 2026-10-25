@@ -1,0 +1,6 @@
+# Files and folders NOT sent to the builder. Smaller contexts build faster, and secrets or local
+# junk can never end up in an image by accident. The syntax is like .gitignore.
+*.env
+local-*
+**/__pycache__
+.git

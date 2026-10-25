@@ -1,13 +1,13 @@
-# 05 · Storage
+# 06 · Storage
 
 **Goal:** know where a container's data lives, and choose between the writable layer, volumes, bind
 mounts and tmpfs.
 
-Run the checks: `bash modules/05-storage/check.sh`
+Run the checks: `bash modules/06-storage/check.sh`
 
 ## The writable layer is temporary
 
-Every container gets a thin writable layer on top of the image (module 02). Files written there
+Every container gets a thin writable layer on top of the image (module 03). Files written there
 (`docker diff` lists them) disappear when the container is removed, and a new container from the same
 image starts clean. That is a feature: containers should be disposable. Data that must survive goes
 somewhere else.
@@ -29,7 +29,7 @@ the container with your own UID (`--user "$(id -u):$(id -g)"`) avoids that.
 ## Try it yourself
 
 1. Back up a volume: `docker run --rm -v data:/data -v "$PWD":/backup alpine tar czf /backup/data.tgz -C /data .`
-2. Combine `--read-only` (module 03) with a volume and a tmpfs: what can the container still write?
+2. Combine `--read-only` (module 04) with a volume and a tmpfs: what can the container still write?
 
 ## Official references
 
