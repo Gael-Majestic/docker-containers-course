@@ -38,6 +38,8 @@ step "Exceeding the memory limit gets the process killed (OOM)"
 # Writing every byte matters: zero-filled memory is mapped lazily and does not count until touched.
 docker run --name "$RUN_ID-oom" --memory 32m --memory-swap 32m python:3.12-alpine \
   python -c "data = b'x' * (100 * 1024 * 1024)" >/dev/null 2>&1 || true
+echo "   container state: $(docker inspect -f 'exit={{.State.ExitCode}} oom={{.State.OOMKilled}} error={{.State.Error}}' "$RUN_ID-oom")"
+echo "   logs: $(docker logs "$RUN_ID-oom" 2>&1 | tail -2)"
 assert_eq "$(docker inspect -f '{{.State.OOMKilled}}' "$RUN_ID-oom")" "true" "the kernel's OOM killer stopped it"
 assert_eq "$(docker inspect -f '{{.State.ExitCode}}' "$RUN_ID-oom")" "137" "exit code 137 = 128 + SIGKILL (9)"
 
