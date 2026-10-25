@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Module 01: a container is an ordinary Linux process, isolated by namespaces and limited by cgroups.
+# shellcheck source=lib/assert.sh
 source "$(dirname "$0")/../../lib/assert.sh"
 
 cleanup() { docker rm -f "$RUN_ID-sleeper" "$RUN_ID-oom" >/dev/null 2>&1 || true; }
@@ -10,12 +11,12 @@ step "PID namespace: inside the container, the first process is PID 1"
 pid1=$(docker run --rm alpine:3.20 sh -c 'cat /proc/1/comm; true')
 assert_eq "$pid1" "sh" "the container's own shell is PID 1; the host's processes are invisible"
 count=$(docker run --rm alpine:3.20 sh -c 'ls -d /proc/[0-9]* | wc -l; true')
-[[ "$count" -le 5 ]] && pass "only $count processes are visible inside the container" || fail "saw $count processes"
+assert_true "only $count processes are visible inside the container" test "$count" -le 5
 
 step "UTS namespace: the container has its own hostname"
 docker run -d --name "$RUN_ID-sleeper" --hostname lesson-01 alpine:3.20 sleep 300 >/dev/null
 assert_eq "$(docker exec "$RUN_ID-sleeper" hostname)" "lesson-01" "hostname set with --hostname"
-[[ "$(hostname)" != "lesson-01" ]] && pass "the host's hostname is unchanged"
+assert_true "the host's hostname is unchanged" test "$(hostname)" != "lesson-01"
 
 step "It is a normal process on the host"
 host_pid=$(docker inspect -f '{{.State.Pid}}' "$RUN_ID-sleeper")
@@ -34,8 +35,9 @@ assert_contains "$limits" "33554432" "--memory 32m became memory.max = 33554432 
 assert_contains "$limits" "50000 100000" "--cpus 0.5 became 50 ms of CPU per 100 ms period"
 
 step "Exceeding the memory limit gets the process killed (OOM)"
+# Writing every byte matters: zero-filled memory is mapped lazily and does not count until touched.
 docker run --name "$RUN_ID-oom" --memory 32m --memory-swap 32m python:3.12-alpine \
-  python -c "data = bytearray(100 * 1024 * 1024)" >/dev/null 2>&1 || true
+  python -c "data = b'x' * (100 * 1024 * 1024)" >/dev/null 2>&1 || true
 assert_eq "$(docker inspect -f '{{.State.OOMKilled}}' "$RUN_ID-oom")" "true" "the kernel's OOM killer stopped it"
 assert_eq "$(docker inspect -f '{{.State.ExitCode}}' "$RUN_ID-oom")" "137" "exit code 137 = 128 + SIGKILL (9)"
 

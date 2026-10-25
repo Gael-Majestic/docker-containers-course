@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Module 03: least privilege for containers, and keeping secrets out of images.
+# shellcheck source=lib/assert.sh
 source "$(dirname "$0")/../../lib/assert.sh"
 here=$(cd "$(dirname "$0")" && pwd)
 
@@ -17,11 +18,10 @@ assert_fails "the unprivileged user cannot modify the application code" \
 
 step "--read-only: the root filesystem cannot be changed; a tmpfs gives scratch space"
 assert_fails "writing to / fails with --read-only" docker run --rm --read-only alpine:3.20 touch /evil
-docker run --rm --read-only --tmpfs /tmp alpine:3.20 touch /tmp/ok \
-  && pass "writing to a tmpfs mount still works"
+assert_true "writing to a tmpfs mount still works" docker run --rm --read-only --tmpfs /tmp alpine:3.20 touch /tmp/ok
 
 step "Capabilities: even root is limited once capabilities are dropped"
-docker run --rm alpine:3.20 sh -c 'touch /f && chown nobody /f' && pass "root can chown with default capabilities"
+assert_true "root can chown with default capabilities" docker run --rm alpine:3.20 sh -c 'touch /f && chown nobody /f'
 assert_fails "with --cap-drop ALL, root cannot chown (CAP_CHOWN is gone)" \
   docker run --rm --cap-drop ALL alpine:3.20 sh -c 'touch /f && chown nobody /f'
 nnp() { docker run --rm "$@" alpine:3.20 awk '/NoNewPrivs/ {print $2}' /proc/self/status; }
@@ -37,8 +37,7 @@ assert_contains "$(docker history --no-trunc "$RUN_ID-leaky")" "$token" \
 API_TOKEN=$token docker build -q --secret id=api_token,env=API_TOKEN -t "$RUN_ID-safe" \
   -f "$here/secrets/Dockerfile.safe" "$here/secrets" >/dev/null
 safe_history=$(docker history --no-trunc "$RUN_ID-safe")
-[[ "$safe_history" != *"$token"* ]] && pass "the secret mount leaves no trace in the history" \
-  || fail "the token leaked into the safe image"
+assert_not_contains "$safe_history" "$token" "the secret mount leaves no trace in the history"
 assert_fails "the secret is not in the image filesystem" docker run --rm "$RUN_ID-safe" cat /run/secrets/api_token
 
 printf '\nmodule 03: all checks passed\n'

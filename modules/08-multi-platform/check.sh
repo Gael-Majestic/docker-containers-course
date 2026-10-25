@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Module 08: one image name, several platforms; registries store a manifest list per tag.
+# shellcheck source=lib/assert.sh
 source "$(dirname "$0")/../../lib/assert.sh"
 here=$(cd "$(dirname "$0")" && pwd)
 PORT=15008
@@ -17,7 +18,7 @@ trap cleanup EXIT
 step "Start a local registry (the same software as Docker Hub's open-source distribution)"
 docker run -d --name "$RUN_ID-registry" -p "127.0.0.1:$PORT:5000" registry:2.8.3 >/dev/null
 for _ in $(seq 1 20); do curl -fsS "http://$REGISTRY/v2/" >/dev/null 2>&1 && break; sleep 0.5; done
-curl -fsS "http://$REGISTRY/v2/" >/dev/null && pass "the registry answers the Registry API at /v2/"
+assert_true "the registry answers the Registry API at /v2/" curl -fsS "http://$REGISTRY/v2/"
 
 step "Build for linux/amd64 and linux/arm64 in one command, and push"
 # The default builder cannot produce multi-platform images; a docker-container builder can.
@@ -39,7 +40,7 @@ assert_contains "$native" "hello from linux/$(docker version -f '{{.Server.Arch}
 step "The scratch-based image contains only the binary"
 size=$(docker image inspect -f '{{.Size}}' "$IMAGE")
 echo "   image size: $((size / 1024)) KiB"
-[[ "$size" -lt 5000000 ]] && pass "under 5 MB: no shell, no package manager, no OS files" || fail "image is $size bytes"
+assert_true "under 5 MB: no shell, no package manager, no OS files" test "$size" -lt 5000000
 assert_fails "there is no shell to exec into" docker run --rm --entrypoint sh "$IMAGE" -c true
 
 printf '\nmodule 08: all checks passed\n'

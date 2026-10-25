@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Module 04: user-defined networks give containers DNS by name and isolate them from each other.
+# shellcheck source=lib/assert.sh
 source "$(dirname "$0")/../../lib/assert.sh"
 
 NET_A="$RUN_ID-front"

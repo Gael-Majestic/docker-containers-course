@@ -37,6 +37,11 @@ When a process exceeds `memory.max`, the kernel's OOM killer ends it with `SIGKI
 `OOMKilled: true` and the exit code is **137** (128 + signal 9). Seeing 137 in production almost always
 means "raise the memory limit or fix the memory use".
 
+The limit counts memory the process actually *uses*, not memory it asks for. Linux overcommits:
+`bytearray(100 * 1024 * 1024)` in Python requests zero-filled memory, which the kernel maps lazily,
+so it does not count until it is written. The check therefore builds `b'x' * 100 MiB`, which writes
+every byte. (The first version of this check made exactly that mistake and was never killed.)
+
 `--memory-swap` equal to `--memory` turns off swap for the container; otherwise Docker allows the
 same amount again as swap, and the process slows down before it is killed.
 

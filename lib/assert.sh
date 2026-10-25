@@ -22,6 +22,18 @@ assert_eq() {
   if [[ "$1" == "$2" ]]; then pass "$3"; else fail "$3 (expected '$2', got '$1')"; fi
 }
 
+# assert_not_contains <haystack> <needle> <description>
+assert_not_contains() {
+  if [[ "$1" != *"$2"* ]]; then pass "$3"; else fail "$3 (did not expect to find '$2')"; fi
+}
+
+# assert_true <description> <command...>: the command must succeed
+assert_true() {
+  local description=$1
+  shift
+  if "$@" >/dev/null 2>&1; then pass "$description"; else fail "$description"; fi
+}
+
 # assert_fails <description> <command...>: the command must exit non-zero
 assert_fails() {
   local description=$1

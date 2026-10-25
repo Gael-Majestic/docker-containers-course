@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Module 05: the container's writable layer is temporary; volumes, bind mounts and tmpfs are not alike.
+# shellcheck source=lib/assert.sh
 source "$(dirname "$0")/../../lib/assert.sh"
 
 VOLUME="$RUN_ID-data"

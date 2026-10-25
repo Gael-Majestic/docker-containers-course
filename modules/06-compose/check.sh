@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Module 06: Compose describes a multi-container application as one versioned file.
+# shellcheck source=lib/assert.sh
 source "$(dirname "$0")/../../lib/assert.sh"
 here=$(cd "$(dirname "$0")" && pwd)
 compose() { docker compose -p "$RUN_ID" -f "$here/compose.yaml" "$@"; }
