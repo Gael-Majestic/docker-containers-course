@@ -1,0 +1,9 @@
+# The first Dockerfile most people write. It works, but:
+#  - the full python image includes compilers and documentation the app never uses;
+#  - COPY . . comes before pip install, so ANY code change invalidates the cache and
+#    reinstalls every dependency.
+FROM python:3.12
+WORKDIR /app
+COPY app/ .
+RUN pip install -r requirements.txt
+CMD ["python", "app.py"]
