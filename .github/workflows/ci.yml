@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: ShellCheck and Hadolint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: ShellCheck
+        run: shellcheck -x lib/*.sh modules/*/check.sh modules/*/app/*.sh
+      - name: Hadolint (production-style Dockerfiles; the lesson's bad examples are excluded)
+        run: |
+          for f in modules/02-images-and-layers/Dockerfile modules/03-container-security/Dockerfile \
+                   modules/06-compose/app/Dockerfile modules/07-signals-and-shutdown/app/Dockerfile \
+                   modules/08-multi-platform/Dockerfile; do
+            echo "== $f"
+            docker run --rm -i hadolint/hadolint:v2.12.0 < "$f"
+          done
+
+  module:
+    name: ${{ matrix.module }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module:
+          - 01-containers-are-processes
+          - 02-images-and-layers
+          - 03-container-security
+          - 04-networking
+          - 05-storage
+          - 06-compose
+          - 07-signals-and-shutdown
+          - 08-multi-platform
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Docker versions
+        run: docker version --format 'Engine {{.Server.Version}}' && docker compose version && docker buildx version
+      - name: Run the module's checks
+        run: bash "modules/${{ matrix.module }}/check.sh"
